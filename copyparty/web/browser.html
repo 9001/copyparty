@@ -245,6 +245,7 @@
 			<thead>
 				<tr>
 					<th name="lead"><span>!</span></th>
+					<th name="thumb"><span>th</span></th>
 					<th name="href"><span>File Name</span></th>
 					<th name="sz" sort="int"><span>Size</span></th>
 					{%- for k in taglist %}
@@ -263,6 +264,7 @@
 				{%- for f in files %}
 				<tr>
 					<td>{{ f.lead }}</td>
+					<td><a href="{{ f.href }}" class="imgcontainer thumbed"><img src="{{ f.href }}?th=w"/></a></td>
 					<td><a href="{{ f.href }}" class="flink">{{ f.name|e }}</a></td>
 					<td>{{ f.sz }}</td>
 					{%- if f.tags is defined %}
