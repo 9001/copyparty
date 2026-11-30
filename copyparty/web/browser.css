@@ -1713,6 +1713,8 @@ html:not(.e):not(.d) #up_quick .btn.on {
 }
 #zip1 span {
 	text-shadow: none;
+	background: #e3e3e3;
+	color: #222;
 	background: var(--fg);
 	color: var(--bg-max);
 	border-radius: 2px;
@@ -3431,6 +3433,7 @@ html.c .modalcontent {
 	background: var(--bg-u2);
 }
 .modalheader {
+	display: block;
 	display: flex;
 	align-items: center;
 	margin: 0;
@@ -3472,7 +3475,7 @@ html.c .modalcontent {
 }
 
 .closepane {
-	position: absolute;
+	position: fixed;
 	cursor: default;
 	top: 0;
 	left: 0;
@@ -3618,15 +3621,22 @@ html.c .modalcontent {
 .dropzone {
 	/* fallback */
 	display: block;
-	overflow-y: auto;
+	position: absolute;
 
-	display: flex;
   	justify-content: center;
-	position: fixed;
 	top: 0;
 	left: 0;
-	right: 0;
-	bottom: 0;
+	min-width: 100%;
+	min-height: 100%;
+}
+@supports (display: flex){
+	.modal.vis{
+		position: fixed;
+		display: flex;
+		overflow-y: auto;
+		bottom: 0;
+		right: 0;
+	}
 }
 .dropdesc {
 	position: fixed;
@@ -5631,6 +5641,9 @@ html.e #wtc {
 #rcm_tmp {
 	min-height: 5em;
 	max-width: var(--grid-sz);
+}
+#ggrid>#rcm_tmp>span{
+	display: flex;
 }
 
 #tempname {

@@ -50,6 +50,10 @@ catch (ex) {
         up2k = up2k_init(false);
     }
     catch (ex) {
+        console.log('up2k init failed:', ex);
+        toast.err(10, 'could not initialize up2k\n\n' + basenames(ex));
+    }
+    if(up2k == false){
         ebi('h_up2kcfg').style.display = 
         ebi('u2btn_ct').style.display = 
         ebi('u2c3t').style.display = 
@@ -57,14 +61,12 @@ catch (ex) {
         ebi('opa_up').style.display = 
             'none'
 
+        qsr('a[href="#h_up2kcfg"]')
+
         ebi('uq_up').onclick = function(){
             modaltoggle('bup', true);
             ebi('bup_btn').click();
         }
-
-        console.log('up2k init failed:', ex);
-        toast.err(10, 'could not initialize up2k\n\n' + basenames(ex));
-
     }
 }
 treectl.onscroll();

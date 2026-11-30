@@ -2538,7 +2538,7 @@ function jsldp(a, b) {
 }
 
 // polyfill for 3DS (IE11 can do this natively)
-var MouseEvent = MouseEvent ? MouseEvent : function (eventType, e) {
+var MouseEventFallback = function (eventType, e) {
 	e = e || { bubbles: false, cancelable: false };
 	var mouseEvent = document.createEvent('MouseEvent');
 	mouseEvent.initMouseEvent(eventType, e.bubbles, e.cancelable, window, 0, 0, 0, 0, false, false, false, false, 0, null);

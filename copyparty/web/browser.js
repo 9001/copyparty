@@ -860,8 +860,8 @@ if(!fun_tgl){
 else if(!EMOJI){
 	ebi('opa_srch').innerHTML = 's?'
 	ebi('opa_del').innerHTML = 'un'
-	ebi('opa_up').innerHTML = 'u▲'
-	ebi('opa_bup').innerHTML = 'b▲'
+	ebi('opa_up').innerHTML = 'up²'
+	ebi('opa_bup').innerHTML = 'up'
 	ebi('opa_msg').innerHTML = 'msg'
 	ebi('opa_cfg').innerHTML = '★'
 	ebi('acc_pfp').innerHTML = 'acc'
@@ -9284,7 +9284,7 @@ function apply_perms(res) {
 	}
 
 	var a = QS('#ops a[data-dest="up2k"]');
-	if (have_up2k_idx) {
+	if (have_up2k_idx || up2k == false) {
 		a.removeAttribute('data-perm');
 		a.setAttribute('tt', L.ot_u2i);
 	}
@@ -9294,7 +9294,7 @@ function apply_perms(res) {
 	}
 	clmod(ebi('srch_form'), 'tags', have_tags_idx);
 
-	a.style.display = '';
+	a.style.display = up2k == false ? 'none': '';
 	tt.att(QS('#ops'));
 
 	var v_perms = perms.slice(0);
@@ -10323,8 +10323,16 @@ function fclick1(e) {
 	}
 	catch(ex){
 		console.log(ex);
-		// fallback method (can't activate bbox)
-		fclick.call(td, e);
+		td.dispatchEvent(new MouseEventFallback('click', {
+			bubbles: true,
+			cancelable: true,
+			clientX: e.clientX,
+			clientY: e.clientY,
+			ctrlKey: e.ctrlKey,
+			shiftKey: e.shiftKey,
+			altKey: e.altKey,
+			metaKey: e.metaKey,
+		}))
 	}
 }
 
