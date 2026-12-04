@@ -1337,7 +1337,7 @@ class HttpCli(object):
         status: int = 200,
         use302: bool = False,
     ) -> bool:
-        vp = self.args.SRS + vpath
+        vp = self.args.SRS + vpath.strip("\\")
         html = self.j2s(
             "msg",
             h2='<a href="{}">{} {}</a>'.format(
@@ -5997,6 +5997,7 @@ class HttpCli(object):
         if self.args.vague_403:
             t = '<h1 id="n">404 not found &nbsp;┐( ´ -`)┌</h1><p id="o">or maybe you don\'t have access -- try a password or <a href="{}/?h">go home</a></p>'
             pt = "404 not found  ┐( ´ -`)┌   (or maybe you don't have access -- try a password)"
+            self.cbonk(self.conn.hsrv.g403, self.vpath, "403", "403s")
         elif is_403:
             t = '<h1 id="p">403 forbiddena &nbsp;~┻━┻</h1><p id="q">use a password or <a href="{}/?h">go home</a></p>'
             pt = "403 forbiddena ~┻━┻   (you'll have to log in)"
@@ -6693,7 +6694,10 @@ class HttpCli(object):
             if expiry < now:
                 expiry = now
                 relod = True
-            expiry += int(act) * 60
+            if act.startswith("t"):
+                expiry = int(act[1:]) * 60 + now
+            else:
+                expiry += int(act) * 60  # compat/deadcode
             cur.execute("update sh set t1 = ? where k = ?", (expiry, skey))
 
         cur.connection.commit()

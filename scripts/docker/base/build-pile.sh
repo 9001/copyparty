@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-AVER=3.24
+AVER=3.25
 
 [ $(id -u) -eq 0 ] && {
 	echo dont root

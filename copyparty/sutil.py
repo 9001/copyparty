@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     from httpsrv import HttpSrv
 
 
-TAR_NO_OPUS = set("aac|m4a|m4b|m4r|mp3|oga|ogg|opus|wma".split("|"))
+TAR_NO_OPUS = set("aac|m4a|m4b|m4r|mp3|oga|ogg|ogx|opus|wma".split("|"))
 
 
 class StreamArc(object):

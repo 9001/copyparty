@@ -17,7 +17,8 @@ function rm() {
 
 function bump() {
     var k = this.closest('tr').querySelector('a[k]').getAttribute('k'),
-        u = SR + '/?skey=' + uricom_enc(k) + '&eshare=' + this.value,
+        i = this.closest('td').querySelector('input').value || 1,
+        u = SR + '/?skey=' + uricom_enc(k) + '&eshare=t' + i * this.value,
         xhr = new XHR();
 
     xhr.open('POST', u, true);
@@ -88,8 +89,10 @@ function showqr(href) {
 
     for (var a = 0; a < tr.length; a++)
         tr[a].cells[11].innerHTML =
-            '<button value="1">1min</button> ' +
-            '<button value="60">1h</button>';
+            '<input size="4" placeholder="1"></input>' +
+            '<button value="1">mins</button>' +
+            '<button value="60">hours</button>' +
+            '<button value="1440">days</button>';
 
     var btns = QSA('td button'), aa = btns.length;
     for (var a = 0; a < aa; a++)

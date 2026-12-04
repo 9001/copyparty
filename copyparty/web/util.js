@@ -317,6 +317,31 @@ function ignex() {
 window.onerror = vis_exh;
 
 
+var LANG32 = {
+    "chi": "zh",
+    "cze": "cs",
+    "deu": "de",
+    "epo": "eo",
+    "fin": "fi",
+    "fra": "fr",
+    "grc": "el",
+    "hun": "hu",
+    "ita": "it",
+    "jpn": "ja",
+    "kor": "ko",
+    "nld": "nl",
+    "nno": "nn",
+    "nor": "no",
+    "pol": "pl",
+    "por": "pt",
+    "rus": "ru",
+    "spa": "es",
+    "swe": "sv",
+    "tur": "tr",
+    "ukr": "uk",
+    "vie": "vi",
+};
+
 if (!window.Ls || !window.langmod)
     var Ls = {};
 

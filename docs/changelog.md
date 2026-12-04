@@ -1,4 +1,14 @@
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
+# 2026-1124-0025  `v1.20.28`  SECURITY: dk 2nd season
+
+## 🩹 bugfixes
+
+* GHSA-6442-xff5-p6c9 dirkeys (the `dk` volflag)
+* workaround https://code.ffmpeg.org/FFmpeg/FFmpeg/issues/26292
+
+
+
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  
 # 2026-1122-2230  `v1.20.27`  SECURITY: dk, sftp, csrf
 
 ## ⚠️ ATTN: this release fixes security issues:

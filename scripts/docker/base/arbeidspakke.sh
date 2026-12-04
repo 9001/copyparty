@@ -1,7 +1,9 @@
 #!/bin/ash
 set -ex
 
-AVER=3.24
+AVER=3.25
+ATAG=$AVER-stable
+#ATAG=master
 
 [ $1 = 1 ] && hub=1
 ls -al arbeidspakke.sh
@@ -18,7 +20,7 @@ cp -pv /root/.abuild/*.pub /etc/apk/keys/ || abuild-keygen -ina
 
 mkdir /ffmpeg
 cd /ffmpeg
-base=https://github.com/alpinelinux/aports/raw/refs/heads/$AVER-stable/community/ffmpeg/
+base=https://github.com/alpinelinux/aports/raw/refs/heads/$ATAG/community/ffmpeg/
 wget ${base}APKBUILD
 awk <APKBUILD -vb="$base" '/"/{o=0}/^source=/{o=1;next}o{print b $1}' | wget -i-
 cp -pv APKBUILD /root/
@@ -70,10 +72,10 @@ sed -ri 's/(--disable-vulkan)/\1 --disable-devices --disable-hwaccels --disable-
 # grep -E '^extern const.* FF[^ ]+ +ff_.*_(encoder|decoder|hwaccel|bsf|parser|demuxer|muxer);$' libavcodec/allcodecs.c libavcodec/hwaccels.h libavcodec/bitstream_filters.c libavcodec/parsers.c libavformat/allformats.c | sed -r 's/.* ff_([^/;]*)_([^/;]*);.*/\2 \1/' | sort > names
 # xsel -o | tr ' ' '\n' | tr . % | grep -E .. | while read x; do grep -qE "^decoder $x$" names || echo "? $x"; done
 
-sed -ri 's/(--disable-vulkan)/\1 '"$(printf '--disable-decoder=%s ' aasc alias_pix anm ansi arbc argo avrn avs bethsoftvid bfi bintext bmv_video brender_pix c93 cdgraphics cdtoons cdxl cljr cllc cpia cscd cyuv dfa dsicinvideo eacmv eamad eatgq eatgv eatqi escape124 escape130 fic fmvc frwu gdv gem hnm4_video idcin idf iff_ilbm imm4 interplay_video ipu jv kgv1 kmvc lead lscr m101 magicyuv mdec media100 mimic mmvideo motionpixels msa1 mscc msp2 mszh mts2 mv30 mvc1 mvc2 mvdv mvha mwsc mxpeg notchlc nuv paf_video pdv photocd pictor ptx qdraw qpeg rasc rl2 rtv1 sanm scpr sga sgirle simbiosis_imx smacker smc smvjpeg snow sp5x srgc tdsc thp tiertexseqvideo tmv truemotion2rt txd ulti vb vble vbn vcr1 vmdvideo vmix vmnc vqa vqc wcmv wnv1 xan_wc3 xan_wc4 xbin xface xl ylc yop zerocodec )/" APKBUILD
+sed -ri 's/(--disable-vulkan)/\1 '"$(printf '--disable-decoder=%s ' aasc alias_pix anm ansi arbc argo avrn avs bethsoftvid bfi bintext bmv_video brender_pix c93 cdgraphics cdtoons cdxl cljr cllc cpia cscd cyuv dfa dsicinvideo eacmv eamad eatgq eatgv eatqi escape124 escape130 fic fmvc frwu gdv gem hnm4_video idcin idf iff_ilbm imm4 imm5 imm6 interplay_video ipu jv kgv1 kmvc lead lscr m101 magicyuv mdec media100 mimic mmvideo motionpixels msa1 mscc msp2 mszh mts2 mv30 mvc1 mvc2 mvdv mvha mwsc mxpeg notchlc nuv paf_video pdv photocd pictor ptx qdraw qpeg rasc rl2 rtv1 sanm scpr sga sgirle simbiosis_imx smacker smc smvjpeg snow sp5x srgc tdsc thp tiertexseqvideo tmv truemotion2rt txd ulti vb vble vbn vcr1 vmdvideo vmix vmnc vqa vqc wcmv wnv1 xan_wc3 xan_wc4 xbin xface xl ylc yop zerocodec )/" APKBUILD
 # `- codecs: very obscure video
 
-sed -ri 's/(--disable-vulkan)/\1 '"$(printf '--disable-decoder=%s ' acelp_kelvin adpcm_agm adpcm_argo adpcm_ct adpcm_dtk adpcm_ea adpcm_ea_maxis_xa adpcm_ea_r1 adpcm_ea_r2 adpcm_ea_r3 adpcm_ea_xas adpcm_ima_acorn adpcm_ima_alp adpcm_ima_apc adpcm_ima_apm adpcm_ima_cunning adpcm_ima_dat4 adpcm_ima_ea_eacs adpcm_ima_ea_sead adpcm_ima_escape adpcm_ima_hvqm2 adpcm_ima_hvqm4 adpcm_ima_iss adpcm_ima_magix adpcm_ima_mtf adpcm_ima_pda adpcm_ima_rad adpcm_ima_ssi adpcm_mtaf adpcm_vima adpcm_xmd adpcm_zork bmv_audio bonk cbd2_dpcm comfortnoise derf_dpcm dolby_e dsicinaudio dss_sp evrc fastaudio ftr gremlin_dpcm hcom iac interplay_acm interplay_dpcm metasound misc4 mlp osq paf_audio rka roq_dpcm sdx2_dpcm sol_dpcm sonic vmdaudio wady_dpcm wavarc ws_snd1 xan_dpcm )/" APKBUILD
+sed -ri 's/(--disable-vulkan)/\1 '"$(printf '--disable-decoder=%s ' acelp_kelvin adpcm_agm adpcm_argo adpcm_ct adpcm_dtk adpcm_ea adpcm_ea_maxis_xa adpcm_ea_r1 adpcm_ea_r2 adpcm_ea_r3 adpcm_ea_xas adpcm_ima_acorn adpcm_ima_alp adpcm_ima_apc adpcm_ima_apm adpcm_ima_citrix adpcm_ima_cunning adpcm_ima_dat4 adpcm_ima_ea_eacs adpcm_ima_ea_sead adpcm_ima_escape adpcm_ima_hvqm2 adpcm_ima_hvqm4 adpcm_ima_iss adpcm_ima_magix adpcm_ima_mtf adpcm_ima_pda adpcm_ima_rad adpcm_ima_ssi adpcm_mtaf adpcm_rhetorex adpcm_vima adpcm_xmd adpcm_zork bmv_audio bonk cbd2_dpcm comfortnoise derf_dpcm dolby_e dsicinaudio dss_sp evrc fastaudio ftr gremlin_dpcm hcom iac interplay_acm interplay_dpcm metasound misc4 mlp osq paf_audio rka roq_dpcm sdx2_dpcm sol_dpcm sonic vmdaudio wady_dpcm wavarc ws_snd1 xan_dpcm )/" APKBUILD
 # `- codecs: very obscure audio
 
 sed -ri 's/(--disable-vulkan)/\1 '"$(printf '--disable-decoder=%s ' agm aic amv apv asv1 asv2 aura aura2 avrp avs avui bink bitpacked cavs cfhd cinepak clearvideo cri dirac dxa eightbps flashsv flashsv2 flic fourxm g2m h261 hap hq_hqa hqx indeo2 indeo3 indeo4 indeo5 jpeg2000 jpegls lagarith loco mjpegb mobiclip mss1 mss2 msvideo1 pgx pixlet prosumer qtrle r10k r210 roq roq_dpcm rpza rscc screenpresso sgi sheervideo speedhq sunrast svq1 svq3 truemotion1 truemotion2 truemotion2rt tscc tscc2 vc1image vp3 vp4 vp5 vp6 vp6a vp6f wbmp zero12v )/" APKBUILD
@@ -110,6 +112,9 @@ mkdir -p $p/ex
 mv $p/ffmpeg-d* $p/ex  # dbg,dev,doc
 cp -pv src/ffmpeg-*/ffbuild/config.log $p/
 #tar -cz src > $p/.tar
+
+apk add -q --progress=no $p/ffmpeg-*.apk
+for a in version muxers demuxers devices decoders encoders filters pix_fmts layouts sample_fmts bsfs ; do ffmpeg -hide_banner -$a; done > $p/ffmpeg-features.txt
 
 [ $hub ] && rm -rf $p.hub && mv $p $p.hub
 

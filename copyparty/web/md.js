@@ -308,9 +308,12 @@ function convert_markdown(md_text, dest_dom) {
 
     for (var a = 0; a < nodes.length; a++) {
         el = nodes[a];
-        var aid = el.getAttribute('id'),
-            id = esc(aid.replace(/[?&"<>'=/ ]+/g, '_')),
-            orig_id = id;
+        var aid = el.getAttribute('id');
+        if (!aid)
+            continue;
+
+        var id = esc(aid.replace(/[?&"<>'=/ ]+/g, '_'));
+        var orig_id = id;
 
         if (aid != id)
             el.setAttribute('id', id);
@@ -382,6 +385,10 @@ function init_toc() {
         var m = /^[Hh]([1-6])/.exec(elm.tagName);
         var is_header = m !== null;
         if (is_header) {
+            var ha = elm.childNodes[0];
+            if (!ha || ha.tagName != 'A')
+                continue;
+
             var nlv = m[1];
             while (lv < nlv) {
                 html.push('<ul>');
@@ -395,7 +402,7 @@ function init_toc() {
             for (var b = lv; b < 6; b++)
                 ctr[b] = 0;
 
-            elm.childNodes[0].setAttribute('ctr', ctr.slice(0, lv).join('.'));
+            ha.setAttribute('ctr', ctr.slice(0, lv).join('.'));
 
             var elm2 = elm.cloneNode(true);
             elm2.childNodes[0].textContent = elm.textContent;

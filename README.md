@@ -1377,7 +1377,7 @@ if you want to use the github advisory feed but only care about advisories rated
 
 also consider the following options:
 * global-option `--vc-age` is how often (in hours) to check that URL; default is 3
-* global-option `--vc-exit` can be enabled to panic and immediately exit if a vulnerability is indicated
+* global-option `--vc-exit` can be enabled to panic and immediately exit 112 if a vulnerability is indicated
   * if `--vc-exit` is not enabled, it just shows a warning on the controlpanel for all users with permission `a` or `A`
 
 config file example:
@@ -1880,6 +1880,7 @@ you can also set transaction limits which apply per-IP and per-volume, but these
 
 notes:
 * `vmaxb` and `vmaxn` requires either the `e2ds` volflag or `-e2dsa` global-option
+* these limits are best-effort; many of these limits can't be strongly enforced, for example due to streaming uploads being supported
 
 config file example:
 
