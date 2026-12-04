@@ -3,7 +3,7 @@
 # NOTE: You generally shouldn't use this PKGBUILD on Arch, as it is mainly for testing purposes. Install copyparty using pacman instead.
 
 pkgname=copyparty
-pkgver="1.20.28"
+pkgver="1.20.29"
 pkgrel=1
 pkgdesc="File server with accelerated resumable uploads, dedup, WebDAV, SFTP, FTP, TFTP, zeroconf, media indexer, thumbnails++"
 arch=("any")
@@ -26,7 +26,7 @@ optdepends=("ffmpeg: thumbnails for videos, images (slower) and audio, music tag
 source=("https://github.com/9001/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
 backup=("etc/copyparty.conf")
 install=copyparty.install
-sha256sums=("d0289d954b18f033f7f9240221e81fdca92d8b1e1aa9d6fe6ed6c0ff0b762b6f")
+sha256sums=("d69dbd060912f6dff92ccc86f2f2facd2e3272ccffaf18196af35e7d620c9f01")
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
