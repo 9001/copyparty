@@ -19,6 +19,11 @@
 * GHSA-q5w8-q9m6-8xw5 -- xss; ideally also of minimal concern
 * None of these issues were exploitable by default; they all required certain features to be enabled or changed
 
+## 🧪 new features
+
+* #1687 native thumbnailing of office-docs (thx @Wuerfel21!)
+* #1684 open office-docs in wopi when clicked in gridview (thx @Wuerfel21!)
+
 ## 🩹 bugfixes
 
 * #1698 logout failing in hybrid idp deployments
