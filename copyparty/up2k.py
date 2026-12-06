@@ -102,7 +102,7 @@ ICV_EXTS = set(zsg.split(","))
 zsg = "3gp,asf,av1,avc,avi,flv,m4v,mjpeg,mjpg,mkv,mov,mp4,mpeg,mpeg2,mpegts,mpg,mpg2,mts,nut,ogm,ogv,rm,vob,webm,wmv"
 VCV_EXTS = set(zsg.split(","))
 
-zsg = "aif,aiff,alac,ape,flac,m4a,m4b,m4r,mka,mp3,oga,ogg,opus,tak,tta,wav,wma,wv,cbz,epub"
+zsg = "aif,aiff,alac,ape,flac,m4a,m4b,m4r,mka,mp3,oga,ogg,ogx,opus,tak,tta,wav,wma,wv,cbz,epub"
 ACV_EXTS = set(zsg.split(","))
 
 zsg = "nohash noidx xdev xvol"
@@ -2569,7 +2569,14 @@ class Up2k(object):
                         continue
 
                     q = "select rd, fn, ip, at, un from up where substr(w,1,16)=? limit 1"
-                    rd, fn, ip, at, un = cur.execute(q, (w,)).fetchone()
+                    hit = cur.execute(q, (w,)).fetchone()
+                    if not hit:
+                        # e2ts to e2t or smth
+                        to_delete[w] = True
+                        n_left -= 1
+                        continue
+
+                    rd, fn, ip, at, un = hit
                     rd, fn = s3dec(rd, fn)
                     abspath = djoin(ptop, rd, fn)
 

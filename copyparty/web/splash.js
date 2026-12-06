@@ -26,6 +26,11 @@ if (Ls.eng && d !== Ls.eng.splash)
 		if (d[k] === undefined)
 			d[k] = Ls.eng.splash[k];
 
+try {
+	document.documentElement.lang = LANG32[lang] || 'en';
+}
+catch (ex) { }
+
 d.wb = d.w;
 
 for (var k in (d || {})) {

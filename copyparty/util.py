@@ -556,6 +556,7 @@ FAVICON_MIMES = {
 
 MIMES = {
     "opus": "audio/ogg; codecs=opus",
+    "ogx": "audio/ogg; codecs=opus",
     "owa": "audio/webm; codecs=opus",
 }
 

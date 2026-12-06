@@ -52,7 +52,7 @@ index 31d2d844c4..b55f93752a 100644
 --- a/libavcodec/aacsbr_template.c
 +++ b/libavcodec/aacsbr_template.c
 @@ -639,4 +639,5 @@ static int read_sbr_grid(AACDecContext *ac, SpectralBandReplication *sbr,
-                          GetBitContext *gb, SBRData *ch_data)
+                          GetBitContext *gb, SBRData *ch_data, int numTimeSlots)
  {
 +    exit(1);  // kill SBR support
      int i;

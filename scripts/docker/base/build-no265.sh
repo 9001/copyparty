@@ -1,7 +1,8 @@
 #!/bin/bash
 set -e
 
-AVER=3.24
+AVER=3.25
+#AVER=edge
 
 [ $(id -u) -eq 0 ] && {
 	echo dont root
@@ -39,20 +40,13 @@ wt() {
 
 [ $pull ] && {
 	for a in $sarchs; do
-		podman pull --arch=$a alpine:$AVER
-	done
-
-	podman images --format "{{.ID}} {{.History}}" |
-	awk '/library\/alpine/{print$1}' |
-	while read id; do
+		#[ $a = amd64 ] && id=$(podman import https://cdn.alpinelinux.org/alpine/v$AVER/releases/x86_64/alpine-minirootfs-$AVER.0-x86_64.tar.gz --arch=$a alpine:$AVER | tee /dev/stderr | tail -n1) || dropthis
+		id=$(podman pull --arch=$a alpine:$AVER)
 		tag=alpine-$(podman inspect $id | jq -r '.[]|.Architecture' | tr / -)
-		[ -e .tag-$tag ] && continue
-		touch .tag-$tag
-		echo tagging $tag
+		echo tagging $id = $tag
 		podman untag $id
 		podman tag $id $tag
 	done
-	rm .tag-*
 }
 
 [ $img ] && {

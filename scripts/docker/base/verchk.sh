@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-AVER=3.24
+AVER=3.25
 
 v=$AVER-stable
 #v=master

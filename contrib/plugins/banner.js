@@ -1,8 +1,11 @@
+try {
 (function() {
 
 // usage: copy this to '.banner.js' in your webroot,
 // and run copyparty with the following arguments:
 // --js-browser /.banner.js  --js-other /.banner.js
+//
+// in the section below which is labeled "delete all the ones you dont want" you can do just that
 
 
 
@@ -21,10 +24,18 @@ var bannertext = '' +
 
 
 // fancy div to insert into pages
-function bannerdiv(border) {
+function bannerdiv(border, css) {
     var ret = mknod('div', null, bannertext);
+
+    if (!css)
+        css = '';
+
     if (border)
-        ret.setAttribute("style", "border:1em solid var(--fg); border-width:.3em 0; margin:3em 0");
+        css += "border:1em solid var(--fg); border-width:.3em 0; margin:3em 0; ";
+
+    if (css)
+        ret.setAttribute("style", css);
+
     return ret;
 }
 
@@ -32,6 +43,7 @@ function bannerdiv(border) {
 
 // keep all of these false and then selectively enable them in the if-blocks below
 var show_msgbox = false,
+    browser_top = false,
     login_top = false,
     top = false,
     bottom = false,
@@ -55,7 +67,13 @@ else if (ebi("op_cfg") || ebi("div#mw") ) {
     // we're running in the main filebrowser (op_cfg) or markdown-viewer/editor (div#mw),
     // fragile pages which break if you do something too fancy
     show_msgbox = true;
+    browser_top = true;  // but yolo lets risk it anyways
 }
+
+
+
+////////////////////////////////////////////////////////////////////////
+// delete all the ones you dont want:
 
 
 
@@ -90,4 +108,13 @@ if (login_top) {
     dst.parentNode.insertBefore(bannerdiv(false), dst);
 }
 
+// show a message on the top of the page; only works in the filebrowser, has risk of introducing bugs
+if (browser_top) {
+    var dst = QS('a.ayjump+a.ayjump');
+    dst.parentNode.insertBefore(bannerdiv(false, 'padding: 1em 1.5em 0 1.5em;'), dst.nextSibling);
+}
+
+
+
 })();
+} catch (ex) { toast.err(10, 'failed to show banner: ' + ex); }

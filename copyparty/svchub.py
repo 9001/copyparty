@@ -1731,7 +1731,7 @@ class SvcHub(object):
         self.nsigs = 3
         self.stopping = True
 
-        ret = 1
+        ret = self.retcode or 1
         try:
             self.pr("OPYTHAT")
             tasks = []
@@ -2139,6 +2139,7 @@ class SvcHub(object):
                         self.log("ver-chk", t % (S_VERSION, zs), 1)
                         self.broker.say("httpsrv.set_bad_ver")
                         if self.args.vc_exit:
+                            self.retcode = 112
                             self.sigterm()
                         return
                 t = "%sok; v%s and newer is safe"
