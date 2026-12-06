@@ -268,6 +268,9 @@ function vis_exh(msg, url, lineNo, columnNo, error) {
         }
 
         lsk = Object.keys(ls);
+        // hide conf GUI stuff
+        var omit = ["rprefix", "flagsConf", "usrsConf", "volsConf"];
+        lsk = lsk.filter(o => !omit.includes(o));
         lsk.sort();
         html.push('<p class="b"><b>' + nka + ':&nbsp;</b>');
         for (var a = 0; a < nk; a++)
