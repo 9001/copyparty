@@ -255,6 +255,7 @@ class HttpCli(object):
         self.s = conn.s
         self.sr = conn.sr
         self.ip = conn.addr[0]
+        self.conn_ip = self.ip
         self.addr: tuple[str, int] = conn.addr
         self.args = conn.args  # mypy404
         self.E: EnvParams = self.args.E
@@ -839,11 +840,15 @@ class HttpCli(object):
                     self.log("unknown username: %r" % (idp_usr,), 1)
 
         if self.args.have_ipu_or_ipr:
+            if True: # "ignore xff" option goes here
+                ip = self.conn_ip
+            else:
+                ip = self.ip
             if self.args.ipu and (self.uname == "*" or self.args.ao_ipu_wins):
-                self.uname = self.conn.ipu_iu[self.conn.ipu_nm.map(self.ip)]
+                self.uname = self.conn.ipu_iu[self.conn.ipu_nm.map(ip)]
             ipr = self.conn.hsrv.ipr
             if ipr and self.uname in ipr:
-                if not ipr[self.uname].map(self.ip):
+                if not ipr[self.uname].map(ip):
                     self.log("username [%s] rejected by --ipr" % (self.uname,), 3)
                     self.uname = "*"
             if self.args.wopi and "access_token" in self.uparam:
