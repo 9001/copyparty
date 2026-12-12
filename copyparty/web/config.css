@@ -3,8 +3,45 @@ html{
     font-family: var(--font-main);
 }
 body{
-    padding-top: 3em;
     margin: 0;
+}
+#outer{
+    margin: auto 0;
+    padding-bottom: 100px;
+}
+.main{
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+#confEdit{
+    display: flex;
+    flex: 1;
+    line-height: 1.5em;
+}
+
+#chDiv{
+    background: var(--bg-u2);
+    border-radius: 3em;
+    margin: .5em 0 .2em 0;
+    border: var(--a) solid 1px;
+    width: fit-content;
+}
+#chDiv input{
+    display: none;
+}
+#chDiv label{
+    cursor: pointer;
+    padding: .5em;
+    border-radius: 3em;
+    width: 5.5em;
+    text-align: center;
+    margin-top: 0;
+    user-select: none;
+}
+#chDiv input:checked+label{
+    background: var(--a);
+    color: var(--bg);
 }
 
 #disclaimer{
@@ -24,8 +61,15 @@ button:not(.delBtn){
     min-width: 2.2em;
     margin: .3em;
 }
-#copyFileBtn,
-#copyBtn{
+#e_actionrow{
+    position: relative;
+}
+#e_export{
+    width: fit-content;
+    right: 0;
+    position: absolute;
+}
+#e_export>button{
     position: fixed;
     font-size: 1.5em;
     bottom: .6em;
@@ -33,26 +77,10 @@ button:not(.delBtn){
     z-index: 10;
     box-shadow: 1px 15px 20px #0009;
     transition: all .15s;
+    margin-right: 0;
 }
-#copyBtn {
-    box-shadow: none;
-}
-#copyDiv:hover #copyBtn,
-#copyDiv:focus-visible #copyBtn{
-    bottom: 2.8em;
-    box-shadow: 1px 15px 20px #0009;
-}
-.xinf{
-    opacity: 0;
-    width: 0;
-    transition: all .15s;
-    font-size: medium;
-    display: inline-block;
-}
-#copyDiv:hover .xinf,
-#copyDiv:focus-visible .xinf{
-    opacity: 1;
-    width: 3em;
+#copyBtn{
+    right: 3.6em !important;
 }
 button,
 .abtn{
@@ -80,6 +108,7 @@ input{
     max-width: calc(40vw - 2em);
     padding-left: .5em;
     background: var(--bg-u1);
+    min-width: 0;
 }
 span[role=textbox]{
     display: block;
@@ -107,10 +136,21 @@ h2{
     background: var(--bg-u2);
     padding: .5em;
     font-size: 1.2em;
-    text-align: center;
+    text-align: left;
     border-radius: 5px;
     border: var(--a) solid 1px;
     margin-bottom: .3em;
+}
+.infoBox{
+    background: var(--bg-u2);
+    border-radius: var(--radius);
+    padding: .5em 1em;
+    margin: .3em auto;
+    opacity: .8;
+}
+.infoBox>p{
+    margin: .3em 0 .3em 0;
+    display: block;
 }
 
 #header{
@@ -118,7 +158,7 @@ h2{
     height: 3em;
     color: var(--bg);
     background: var(--a);
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     right: 0;
@@ -151,11 +191,6 @@ a:hover{
     background: color-mix(in srgb, var(--a-dark), transparent);
 }
 
-#wrap{
-    padding-bottom: 100px;
-    max-width: 600px;
-    margin: auto;
-}
 .autocomplete:focus{
     position: fixed;
     top: .2em;
@@ -239,6 +274,8 @@ h3>input{
 #users form{
     border: transparent solid 1px;
     border-radius: 5px;
+    display: grid;
+    grid-template-columns: auto 1fr 1fr auto;
 }
 .dhandle{
     cursor: move;
@@ -253,6 +290,12 @@ h3>input{
 #flags>div{
     cursor: default;
     max-width: max-content;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+}
+.h_vcfg+div>div{
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
 }
 strong,
 #flags a{
@@ -319,8 +362,8 @@ strong,
 #perms-modal .delBtn{
     /* display: none; */
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 10px;
+    right: 10px;
 }
 #m_accept{
     display: none;
@@ -343,9 +386,6 @@ strong,
     html{
         font-size: 1.2em;
     }
-    #wrap{
-        margin: 0 1em;
-    }
     .autocomplete-list{
         max-width: calc(100% - 2.9em);
         left: 1.5em;
@@ -367,5 +407,45 @@ strong,
         left: calc(50% - 300px);
         right: auto;
         max-width: none;
+    }
+}
+@supports(display:flex){
+    @media (min-width: 50em) {
+        html,
+        body {
+            height: 100%;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+        }
+        #outer{
+            display: flex;
+            position: relative;
+            flex: 1;
+            padding-bottom: 0;
+        }
+        .main{
+            overflow-y: auto;
+            position: absolute;
+            width: calc(50% - 60px);
+            top: 0;
+            bottom: 0;
+            padding-bottom: 20px;
+        }
+        #preview{
+            right: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        #e_export>button{
+            position: static;
+            box-shadow: none;
+            font-size: 1.2em;
+            width: 3em;
+        }
+        #editHdr{
+            display: none;
+        }
     }
 }

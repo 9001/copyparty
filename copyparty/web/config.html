@@ -22,109 +22,120 @@
         <h1>guest list</h1>
         <a href="https://github.com/9001/copyparty#quickstart">ℹ️</a>
     </div>
-    <div id="copyDiv">
-        <button id="copyBtn" class="abtn" tt="export config / copy to clipboard"><span class="xinf">cmd</span>📋</button>
-        <button id="copyFileBtn" class="abtn" tt="export config / copy to clipboard"><span class="xinf">config</span>📋</button>
-    </div>
     <div id="disclaimer">
         ⚠️ this page is a preview feature! this is only a config builder and doesn't use your actual config atm. feedback is welcome in the copyparty discord. ⚠️
     </div>
-	<div id="wrap" class="main">
 
-        <div tt="feel free to add anything here. this will be the at the start of your run command one-to-one">
-            <p class="inlinePrompt">run prefix</p>
-            <input id="rpre" type="text" placeholder="python -m copyparty"/>
-        </div>
-
-        <div>
-            <p class="inlinePrompt">server name</p>
-            <input data-flag="--name" type="text" placeholder="copyparty"/>
-        </div>
-
-        <div>
-            <p class="inlinePrompt">port</p>
-            <input data-flag="-p" type="text" placeholder="3923"/>
-        </div>
-
-        <div>
-            <h2>global settings</h2>
-            <div id="flags"></div>
-            <p class="inlinePrompt">+ add launch argument</p>
-            <input id="flagSearch" class="autocomplete" type="text" placeholder="🔎 arguments"/>
-        </div>
-
-        <h2>shared volumes</h2>
-        <div id="volumes"></div>
-        <button id="addVol">+ add volume</button>
-
-        <h2>users</h2>
-        <div id="uopt">
-            <input type="checkbox" id="unames" data-flag="--usernames"/>
-            <label for="unames">require usernames</label>
-
-            <input type="checkbox" id="uchpw" data-flag="--chpw"/>
-            <label for="uchpw">allow password change</label>
+    <div id="outer">
+        <div id="wrap" class="main">
+    
+            <div id="div_rpre" tt="feel free to add anything here. this will be the at the start of your run command one-to-one">
+                <p class="inlinePrompt">run prefix</p>
+                <input id="rpre" type="text" placeholder="python -m copyparty"/>
+            </div>
 
             <div>
-                <label for="uminpw" class="inplbl">min pw length</label>
-                <input type="number" class="uinp" id="uminpw" data-flag="--chpw-len" placeholder="8"/>
+                <p class="inlinePrompt">server name</p>
+                <input data-flag="--name" type="text" placeholder="copyparty"/>
             </div>
+
+            <div>
+                <p class="inlinePrompt">port</p>
+                <input data-flag="-p" type="text" placeholder="3923"/>
+            </div>
+
+            <div>
+                <h2>🌐 global settings</h2>
+                <div id="flags"></div>
+                <p class="inlinePrompt">+ add launch argument</p>
+                <input id="flagSearch" class="autocomplete" type="text" placeholder="🔎 arguments"/>
+            </div>
+
+            <h2>🎉 shared volumes</h2>
+            <div id="volumes"></div>
+            <button id="addVol">+ add volume</button>
+
+            <h2>👤 users</h2>
+            <div id="uopt">
+                <input type="checkbox" id="unames" data-flag="--usernames"/>
+                <label for="unames">require usernames</label>
+
+                <input type="checkbox" id="uchpw" data-flag="--chpw"/>
+                <label for="uchpw">allow password change</label>
+
+                <div>
+                    <label for="uminpw" class="inplbl">min pw length</label>
+                    <input type="number" class="uinp" id="uminpw" data-flag="--chpw-len" placeholder="8"/>
+                </div>
+            </div>
+            <div id="users"></div>
+            <button id="addUser">+ add user</button>
+
+            <h2>🛗 groups</h2>
+            <div id="groups"></div>
+            <button id="addGrp">+ add group</button>
+
+            <h2>🎨 display defaults</h2>
+            <div id="dopt">
+                <input type="checkbox" id="gview" data-flag="--grid"/>
+                <label for="gview" tt="--grid: enable or disable the grid by default. can be set per folder via volflag: grid">grid view</label>
+
+                <div tt="--theme: 0=flat dark, 1=flat light... look at the file browser's settings dialog for reference (can be set per volume with volflag: theme)">
+                    <label for="dtheme" class="inplbl">default theme no.</label>
+                    <input type="number" class="uinp" id="dtheme" data-flag="--theme" placeholder="0-11"/>
+                </div>
+
+                <div tt="--tcolor: default theme color. users can change this in the settings. this can be set per volume with volflag: tcolor">
+                    <label for="tcolor" class="inplbl">accent color</label>
+                    <input type="text" class="uinp" id="tcolor" data-flag="--tcolor" placeholder="fc5 / ffcc55"/>
+                    <input type="color" class="uinp" id="tcolor+" data-flag="--tcolor"/>
+                </div>
+
+                <div style="display: inline-block;" tt="--bg-img: the url may not contain any commas or spaces. supports relative paths. also supports video. (can be set per volume with volflag: bg_img)">
+                    <label for="bg-url" class="inplbl">background image url</label>
+                    <input type="text" class="uinp" id="bg-url" data-flag="--bg-img" placeholder="/folder/image.jpg"/>
+                </div>
+                <div style="display: inline-block;">
+                    <label for="bg-opa" class="inplbl">opacity</label>
+                    <input type="number" class="uinp" id="bg-opa" data-prefix="opacity=" data-flag="--bg-img+" placeholder="0-1"/>
+                </div>
+                <div style="display: inline-block;" tt="it's recommended to blur the image itself instead of using this setting for performance reasons">
+                    <label for="bg-blur" class="inplbl">blur in px</label>
+                    <input type="number" class="uinp" id="bg-blur" data-prefix="blur=" data-flag="--bg-img++" placeholder="0-50"/>
+                </div>
+            </div>
+
+            <div>
+                <h2>🔍 database options</h2>
+                <input type="checkbox" name="e2d" id="e2dsa" data-flag="-e2dsa"/>
+                <label for="e2dsa">enable file search</label>
+                <br/>
+                <input type="checkbox" id="e2ts" data-flag="-e2ts"/>
+                <label for="e2ts">metadata indexing (file properties become searchable)</label>
+                <p>you can find more related options and explanations by searching for "e2" in the global settings</p>
+            </div>
+
         </div>
-        <div id="users"></div>
-        <button id="addUser">+ add user</button>
-
-        <h2>groups</h2>
-        <div id="groups"></div>
-        <button id="addGrp">+ add group</button>
-
-        <h2>display defaults</h2>
-        <div id="dopt">
-            <input type="checkbox" id="gview" data-flag="--grid"/>
-            <label for="gview" tt="--grid: enable or disable the grid by default. can be set per folder via volflag: grid">grid view</label>
-
-            <div tt="--theme: 0=flat dark, 1=flat light... look at the file browser's settings dialog for reference (can be set per volume with volflag: theme)">
-                <label for="dtheme" class="inplbl">default theme no.</label>
-                <input type="number" class="uinp" id="dtheme" data-flag="--theme" placeholder="0-11"/>
+        <div id="preview" class="main">
+            <h2 id="editHdr">✏️ editor</h2>
+            <div id="e_actionrow">
+                <div id="e_export">
+                    <button id="copyBtn" class="abtn" tt="export config / copy to clipboard">📋</button>
+                    <button id="saveBtn" class="abtn" tt="save config / download">💾</button>
+                </div>
+                <div id="chDiv">
+                    <input type="checkbox" id="modeCmd"/>
+                    <label for="modeCmd">command</label>
+                    <input type="checkbox" id="modeCfg"/>
+                    <label for="modeCfg">config</label>
+                </div>
             </div>
-
-            <div tt="--tcolor: default theme color. users can change this in the settings. this can be set per volume with volflag: tcolor">
-                <label for="tcolor" class="inplbl">accent color</label>
-                <input type="text" class="uinp" id="tcolor" data-flag="--tcolor" placeholder="fc5 / ffcc55"/>
-                <input type="color" class="uinp" id="tcolor+" data-flag="--tcolor"/>
+            <div class="infoBox">
+                <p>your changes are saved automatically</p>
+                <p>saving / loading the real server config is currently not implemented, but you can use this page to create a config</p>
             </div>
-
-            <div style="display: inline-block;" tt="--bg-img: the url may not contain any commas or spaces. supports relative paths. also supports video. (can be set per volume with volflag: bg_img)">
-                <label for="bg-url" class="inplbl">background image url</label>
-                <input type="text" class="uinp" id="bg-url" data-flag="--bg-img" placeholder="/folder/image.jpg"/>
-            </div>
-            <div style="display: inline-block;">
-                <label for="bg-opa" class="inplbl">opacity</label>
-                <input type="number" class="uinp" id="bg-opa" data-prefix="opacity=" data-flag="--bg-img+" placeholder="0-1"/>
-            </div>
-            <div style="display: inline-block;" tt="it's recommended to blur the image itself instead of using this setting for performance reasons">
-                <label for="bg-blur" class="inplbl">blur in px</label>
-                <input type="number" class="uinp" id="bg-blur" data-prefix="blur=" data-flag="--bg-img++" placeholder="0-50"/>
-            </div>
+            <span role="textbox" contenteditable="true" contenteditable="plaintext-only" id="confEdit" placeholder="paste config/command here" ></span>
         </div>
-
-        <div>
-            <h2>database options</h2>
-            <input type="checkbox" name="e2d" id="e2dsa" data-flag="-e2dsa"/>
-            <label for="e2dsa">enable file search</label>
-            <br/>
-            <input type="checkbox" id="e2ts" data-flag="-e2ts"/>
-            <label for="e2ts">metadata indexing (file properties become searchable)</label>
-            <p>you can find more related options and explanations by searching for "e2" in the global settings</p>
-        </div>
-
-        <h2>save / load</h2>
-        <p>your changes are saved automatically</p>
-        <p>saving / loading the real server config is currently not implemented, but you can import from an existing config or command below</p>
-        <span role="textbox" contenteditable="true" contenteditable="plaintext-only" id="importTxt" placeholder="paste config/command here" tt="format is more strict than normal. supports importing configs generated on this page. # only allowed in commandline strings and not when importing from config file"></span>
-        <button id="importBtn">import from above</button>
-        <br/>
-        <button id="resetBtn">reset all</button>
-
     </div>
     <div id="perms-modal">
         <div id="m_closeArea"></div>

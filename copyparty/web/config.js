@@ -1015,6 +1015,7 @@ var uiOptInput = function(){
         flagsConf.splice(index, 1)
     }
     jwrite("flagsConf", flagsConf);
+    preview();
 
     n = this.id.replaceAll('+', '')
     if(!n) return;
@@ -1034,7 +1035,7 @@ function loadFlags(){
     var container = ebi('flags');
     container.innerHTML = ""
     for (var i = 0; i < flagsConf.length; i++) {
-        if(QS('input[data-flag="' + flagsConf[i].cmd + '"]')) continue;
+        if(flagsConf[i].cmd == undefined || QS('input[data-flag="' + flagsConf[i].cmd + '"]')) continue;
         var a = mknod("div");
         var flag = flags.filter((f) => f.cmd == flagsConf[i].cmd)[0];
         a.setAttribute("tt", flag?.help);
@@ -1054,6 +1055,7 @@ function loadFlags(){
         inp.oninput = function(e){
             flagsConf[this.parentNode.getAttribute("ref")].value = this.value;
             jwrite("flagsConf", flagsConf);
+            preview();
         }
         a.appendChild(inp);
         var b = mknod("button", "", "×");
@@ -1064,6 +1066,7 @@ function loadFlags(){
             flagsConf.splice(this.value, 1)
             loadFlags();
             jwrite("flagsConf", flagsConf);
+            preview();
         }
         a.appendChild(b)
         container.appendChild(a)
@@ -1132,6 +1135,7 @@ function autocompleteFlags(inp, arr) {
             console.log(flagsConf);
             loadFlags();
             jwrite("flagsConf", flagsConf);
+            preview();
 
             inp.focus();
         }
@@ -1217,6 +1221,7 @@ function autocompleteVolFlags(inp, arr, index) {
             console.log(volsConf[index].flags);
             loadVolumes();
             jwrite("volsConf", volsConf);
+            preview();
 
             inp.focus();
         }
@@ -1302,6 +1307,7 @@ function loadUsers(){
         inp.oninput = function(e){
             usrsConf[this.parentNode.getAttribute("ref")].name = this.value;
             jwrite("usrsConf", usrsConf);
+            preview();
         }
         a.appendChild(inp);
 
@@ -1314,6 +1320,7 @@ function loadUsers(){
         inp2.oninput = function(e){
             usrsConf[this.parentNode.getAttribute("ref")].pw = this.value;
             jwrite("usrsConf", usrsConf);
+            preview();
         }
         a.appendChild(inp2);
 
@@ -1325,6 +1332,7 @@ function loadUsers(){
             usrsConf.splice(this.value, 1)
             loadUsers();
             jwrite("usrsConf", usrsConf);
+            preview();
         }
         a.appendChild(b)
         container.appendChild(a)
@@ -1357,6 +1365,7 @@ function loadGroups(){
         inp.oninput = function(e){
             groups[this.parentNode.getAttribute("ref")].name = this.value;
             jwrite("groupsConf", groups);
+            preview();
         }
         a.appendChild(inp);
 
@@ -1368,6 +1377,7 @@ function loadGroups(){
             while(this.value.startsWith(',') || this.value.startsWith(' ')) this.value = this.value.slice(1);
             groups[this.parentNode.getAttribute("ref")].users = this.value;
             jwrite("groupsConf", groups);
+            preview();
         }
         a.appendChild(inp2);
 
@@ -1379,6 +1389,7 @@ function loadGroups(){
             groups.splice(this.value, 1)
             loadGroups();
             jwrite("groupsConf", groups);
+            preview();
         }
         a.appendChild(b)
         container.appendChild(a)
@@ -1403,10 +1414,12 @@ function loadVolumes(){
     var srcInput = function(){
         volsConf[this.parentNode.parentNode.getAttribute("ref")].src = this.value;
         jwrite("volsConf", volsConf);
+        preview();
     }
     var dstInput = function(){
         volsConf[this.parentNode.parentNode.getAttribute("ref")].dst = this.value;
         jwrite("volsConf", volsConf);
+        preview();
     }
     for (var i = 0; i < volsConf.length; i++) {
         var a = mknod("div");
@@ -1473,6 +1486,7 @@ function loadVolumes(){
                     .flags[this.parentNode.getAttribute("ref")]
                     .value = this.value;
                 jwrite("volsConf", volsConf);
+                preview();
                 if(this.value.match(':'))
                     toast.err(30, 'volflags cannot contain ":" in commandline arguments. if you really need to use ":", consider making a configuration file.')
             }
@@ -1486,6 +1500,7 @@ function loadVolumes(){
                     .flags.splice(this.value, 1)
                 loadVolumes();
                 jwrite("volsConf", volsConf);
+                preview();
             }
             a2.appendChild(b2)
             vfc.appendChild(a2)
@@ -1510,6 +1525,7 @@ function loadVolumes(){
             volsConf.splice(this.value, 1)
             loadVolumes();
             jwrite("volsConf", volsConf);
+            preview();
         }
         a.appendChild(b)
         container.appendChild(a)
@@ -1596,6 +1612,7 @@ function showPermConf(){
     }
     else{
         jwrite("volsConf", volsConf);
+        preview();
         console.log(volsConf)
     }
     clmod(ebi('perms-modal'), 'vis', 't');
@@ -1622,63 +1639,63 @@ function esc(s){
     return s;
 }
 function getConfigFile(){
-    var conf = '# generated using the config GUI'
+    var conf = ''
 
     if(flagsConf.length > 0)
-        conf += '\n\n[global]'
+        conf += '[global]'
     for(var i = 0; i < flagsConf.length; i++){
+        if(flagsConf[i].cmd == undefined)
+            continue;
         var val = flagsConf[i].value;
         // i think none of the options want a leading # for colors
         if(val.startsWith('#')) val = val.slice(1);
         // checkboxes set text value to 'on'
-        var c = flagsConf[i].cmd.replaceAll(/^-*/g, '').replaceAll(/-*/g, '_')
-        conf += '\n  ' + c + ((val !== '' && val !== 'on') ? (': ' + val) : '');
+        var c = flagsConf[i].cmd.replaceAll(/^-*/g, '').replaceAll(/-+/g, '_')
+        conf += '\n    ' + c + ((val !== '' && val !== 'on') ? (': ' + val) : '');
     }
 
-    if(usrsConf.length > 0)
+    if(usrsConf && usrsConf.length > 0){
         conf += '\n\n[accounts]'
-    for(var i = 0; i < usrsConf.length; i++){
-        if(usrsConf[i].pw != ""){
-            conf += "\n  " + usrsConf[i].name + ': ' + usrsConf[i].pw
+        for(var i = 0; i < usrsConf.length; i++){
+            if(usrsConf[i].pw != ""){
+                conf += "\n    " + usrsConf[i].name + ': ' + usrsConf[i].pw
+            }
         }
     }
 
-    if(groups.length > 0)
+    if(groups && groups.length > 0){
         conf += '\n\n[groups]'
-    for(var i = 0; i < groups.length; i++){
-        if(groups[i].name != "" && groups[i].users != "")
-            conf += "\n  " + groups[i].name + ': ' + groups[i].users.replaceAll(' ', ',').replaceAll(',,', ',')
+        for(var i = 0; i < groups.length; i++){
+            if(groups[i].name != "" && groups[i].users != "")
+                conf += "\n    " + groups[i].name + ': ' + groups[i].users.replaceAll(' ', ',').replaceAll(',,', ',')
+        }
     }
 
-    for(var i = 0; i < volsConf.length; i++){
-        conf += '\n\n[' + volsConf[i].dst + ']\n  ' + volsConf[i].src
-        var a = volsConf[i].perms.filter((u) => u.user === 'everyone')
-        var b = volsConf[i].perms.filter((u) => u.user !== 'everyone')
-        volsConf[i].perms = [...a, ...b]
-        if(volsConf[i].perms.length > 0)
-            conf += '\n  accs:'
-        for(var j = 0; j < volsConf[i].perms.length; j++){
-            var uname = volsConf[i].perms[j].user
-            if(uname)
-                conf += "\n    " + volsConf[i].perms[j].perms + ': ' + 
-                    (uname == "everyone" ? "*" : uname)
-        }
-        if(volsConf[i].flags.length > 0)
-            conf += '\n  flags:'
-        for(var j = 0; j < volsConf[i].flags.length; j++){
-            conf += "\n    " + volsConf[i].flags[j].cmd + (volsConf[i].flags[j].value ? ': ' + volsConf[i].flags[j].value : '')
+    if(volsConf){
+        for(var i = 0; i < volsConf.length; i++){
+            conf += '\n\n[' + volsConf[i].dst + ']\n    ' + volsConf[i].src
+            var a = volsConf[i].perms.filter((u) => u.user === 'everyone')
+            var b = volsConf[i].perms.filter((u) => u.user !== 'everyone')
+            volsConf[i].perms = [...a, ...b]
+            if(volsConf[i].perms.length > 0)
+                conf += '\n    accs:'
+            for(var j = 0; j < volsConf[i].perms.length; j++){
+                var uname = volsConf[i].perms[j].user
+                if(uname)
+                    conf += "\n        " + volsConf[i].perms[j].perms + ': ' + 
+                        (uname == "everyone" ? "*" : uname)
+            }
+            if(volsConf[i].flags.length > 0)
+                conf += '\n  flags:'
+            for(var j = 0; j < volsConf[i].flags.length; j++){
+                conf += "\n        " + volsConf[i].flags[j].cmd + (volsConf[i].flags[j].value ? ': ' + volsConf[i].flags[j].value : '')
+            }
         }
     }
 
     return conf;
 }
-ebi('copyFileBtn').onclick = function(){
-    cliptxt(getConfigFile(), function(){
-        var a = ebi('copyFileBtn').innerHTML;
-        ebi('copyFileBtn').innerHTML = "✅";
-        setTimeout(function(){ebi('copyFileBtn').innerHTML = a;}, 1000);
-    });
-}
+
 function getConfig(){
     var conf = ebi('rpre').value + ' ';
 
@@ -1720,17 +1737,7 @@ function getConfig(){
 
     return conf;
 }
-ebi('copyBtn').onclick = function(){
-    cliptxt(getConfig(), function(){
-        var a = ebi('copyBtn').innerHTML;
-        ebi('copyBtn').innerHTML = "✅";
-        setTimeout(function(){ebi('copyBtn').innerHTML = a;}, 1000);
-    });
-}
 
-ebi('resetBtn').onclick = function(){
-    modal.confirm("this will delete your entire configuration on this page! (not your actual server config) continue?", reset, null);
-}
 function reset(){
     flagsConf = []
     volsConf = []
@@ -1750,21 +1757,24 @@ function reset(){
     loadUsers()
     loadGroups()
 }
-ebi('importTxt').addEventListener('paste', function(e){
+ebi('confEdit').addEventListener('paste', function(e){
     var text = e.clipboardData.getData('text/plain');
     if(text.length > 0)
     {
         ev(e);
         this.innerHTML = text.replace('\n', '<br>');
         console.log('paste sanitized');
+
+        importConfig(text);
     }
 })
-ebi('importBtn').onclick = function(){
-    modal.confirm("this will overwrite your configuration on this page! (not your actual server config) continue?", importConfig, null);
+ebi('confEdit').oninput = function(e){
+    importConfig();
 }
+
 function importConfig(txt){
     if(!txt || txt === true)
-        txt = ebi('importTxt').innerHTML.replaceAll('<br>', '\n').replaceAll('&nbsp;', ' ').trim()
+        txt = ebi('confEdit').innerHTML.replaceAll('<br>', '\n').replaceAll('&nbsp;', ' ').trim()
 
     // check for [sections]
     var confFile = txt.match(/(\n|^)\s*\[.*\](\n|$)/)
@@ -1811,7 +1821,7 @@ function parseConfFile(txt){
             case "":
             case "global":
                 c = flags.filter((f) => f.cmd == c || f.cmd == '-' + c || f.cmd == '--' + c)[0]?.cmd;
-                console.log("found: " + c)
+                // console.log("found: " + c)
                 flagsConf.push({cmd: c, value: val});
                 break;
             case "accounts":
@@ -1848,10 +1858,10 @@ function parseConfFile(txt){
     if(section !== "" && section != "global" && section != "accounts" && section != "groups")
                     volsConf.push({src: path, dst: section, perms: newperms, flags: newflags});
 
-    console.log(flagsConf)
-    console.log(volsConf)
-    console.log(usrsConf)
-    console.log(groups)
+    // console.log(flagsConf)
+    // console.log(volsConf)
+    // console.log(usrsConf)
+    // console.log(groups)
 
     jwrite('flagsConf', flagsConf)
     jwrite('volsConf', volsConf)
@@ -1889,8 +1899,8 @@ function parseCmdString(txt){
         var val = cmd.slice(c.length + first)
         val = val.replace(/(^|\s)-$/, '')
         if(val === '') val = 'on'
-        console.log(c)
-        console.log(val)
+        // console.log(c)
+        // console.log(val)
         var flag = flags.filter((f) => f.cmd == c)[0];
         if(!flag){
             buffer += cmd
@@ -1935,10 +1945,10 @@ function parseCmdString(txt){
         }
     }
 
-    console.log(flagsConf)
-    console.log(volsConf)
-    console.log(usrsConf)
-    console.log(groups)
+    // console.log(flagsConf)
+    // console.log(volsConf)
+    // console.log(usrsConf)
+    // console.log(groups)
 
     jwrite('flagsConf', flagsConf)
     jwrite('volsConf', volsConf)
@@ -1974,7 +1984,7 @@ function getVolFromStr(s){
             for(var j = 0; j < n.length; j++){
                 if(!n[j] && !p)
                     continue
-                console.log('user: ' + (n[j] || 'everyone') + ' gets perms: ' + p)
+                // console.log('user: ' + (n[j] || 'everyone') + ' gets perms: ' + p)
                 perms.push({user: (n[j] || 'everyone'), perms: p})
 
                 if(n[j] && !n[j].startsWith('@') && !usrsConf.filter((u) => u.name === n[j])[0])
@@ -1983,6 +1993,56 @@ function getVolFromStr(s){
         }
     }
     return {src: src, dst: dst, perms: perms, flags: flags}
+}
+
+var cfgmode = sread('cfgmode') || 0;
+function preview(){
+    if(cfgmode == 1)
+        ebi('modeCfg').checked = !(ebi('modeCmd').checked = true);
+    else
+        ebi('modeCmd').checked = !(ebi('modeCfg').checked = true);
+
+    ebi('div_rpre').style.opacity = ebi('modeCmd').checked ? 1 : .5;
+
+    var html = ebi('modeCmd').checked ? getConfig() : getConfigFile();
+    html = html
+        .replaceAll('\n', '<br>')
+        .replaceAll(/ /g, '&nbsp;');
+    ebi('confEdit').innerHTML = html + '<br>&nbsp;';
+}
+preview();
+ebi('modeCmd').oninput = ebi('modeCfg').oninput = function(e){
+    cfgmode = e && e.target.id == 'modeCmd' ? 1 : 0
+    swrite('cfgmode', cfgmode)
+    preview();
+};
+
+ebi('copyBtn').onclick = function(){
+    var config = ebi('modeCmd').checked ? getConfig() : getConfigFile();
+    cliptxt(config, function(){
+        var a = ebi('copyBtn').innerHTML;
+        ebi('copyBtn').innerHTML = "✅";
+        setTimeout(function(){ebi('copyBtn').innerHTML = a;}, 1000);
+    });
+}
+ebi('saveBtn').onclick = function(){
+    if(ebi('modeCmd').checked)
+        download('copyparty.sh', getConfig());
+    else
+        download('copyparty.conf', getConfigFile());
+}
+// https://stackoverflow.com/questions/3665115/how-can-i-create-a-file-in-memory-for-user-to-download-but-not-through-server
+function download(filename, text) {
+  var element = document.createElement('a');
+  element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+  element.setAttribute('download', filename);
+
+  element.style.display = 'none';
+  document.body.appendChild(element);
+
+  element.click();
+
+  document.body.removeChild(element);
 }
 
 tt.init();
