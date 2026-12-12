@@ -145,7 +145,7 @@ h2{
     background: var(--bg-u2);
     border-radius: var(--radius);
     padding: .5em 1em;
-    margin: .3em auto;
+    margin: .3em 0;
     opacity: .8;
 }
 .infoBox>p{
