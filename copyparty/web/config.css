@@ -112,7 +112,6 @@ input{
 }
 span[role=textbox]{
     display: block;
-    max-height: 80vh;
     overflow-y: auto;
     max-width: 100%;
 }
@@ -202,6 +201,7 @@ a:hover{
     max-width: 600px;
     overflow-y: auto;
     position: fixed;
+    left: calc(50% - 300px);
     top: 3.5em;
     z-index: 50;
     background: var(--bg);
@@ -400,6 +400,9 @@ strong,
     .dhandle{
         display: none;
     }
+    h1{
+        margin-left: 0 !important;
+    }
 }
 @media (min-width: 950px){
     .autocomplete:focus{
@@ -407,6 +410,9 @@ strong,
         left: calc(50% - 300px);
         right: auto;
         max-width: none;
+    }
+    .autocomplete-list {
+
     }
 }
 @supports(display:flex){
