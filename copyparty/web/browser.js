@@ -2,6 +2,21 @@
 
 var J_BRW = 1;
 
+// add file_handlers to manifest.json to enable "open with copyparty"
+if (window.launchQueue) {
+    window.launchQueue.setConsumer(function (launchParams) {
+        var files = window.launchFiles = launchParams.files
+
+		console.log("got " + files.length + "files");
+		console.log(files);
+        caches.open('/media').then(function(cache){
+            cache.put('/shared-file-count', new Response(files.length))
+            window.shr_target = files.length > 0;
+            fileman.render();
+        });
+    });
+}
+
 import_mjs('baguettebox', 'J_BBX');
 import_mjs('up2k', 'J_U2K');
 

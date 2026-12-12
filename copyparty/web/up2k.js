@@ -3573,13 +3573,31 @@ function up2k_init(subtle) {
                     cache.delete('/shared-file-count');
 
                     var files = []
+
+                    // from "open with"
+                    if(window.launchFiles != undefined){
+                        function load_from_args(i){
+                            if(i >= count){
+                                up_them(files);
+                                return;
+                            }
+                            window.launchFiles[i].getFile().then(function(file){
+                                files.push([file, file.name || 'shared_file_' + i]);
+                                load_from_args(i + 1);
+                            })
+                        }
+                        load_from_args(0);
+                        return;
+                    }
+
+                    // from "share to"
                     function load_from_cache(i){
                         if(i >= count){
                             up_them(files);
                             return;
                         }
                         cache.match('/shared-file-' + i).then(function(file){
-                            return file.blob()
+                            return file.blob() 
                         }).then(function(blob){
                             cache.match('/shared-filename-' + i).then(function(nameR){
                                 return nameR && nameR.text()
