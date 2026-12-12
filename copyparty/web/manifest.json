@@ -26,6 +26,7 @@
         {
           "name": "media",
           "accept": [
+            "*/*", 
             "image/*", 
             "video/*", 
             "audio/*", 
