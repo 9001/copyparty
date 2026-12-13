@@ -66,7 +66,6 @@ button:not(.delBtn){
 }
 #e_actionrow{
     position: relative;
-    padding-right: 7em;
 }
 #e_actionrow>*{
     display: inline-block;
@@ -474,6 +473,9 @@ strong,
             right: 0;
             display: flex;
             flex-direction: column;
+        }
+        #e_actionrow{
+            padding-right: 7em;
         }
         #e_export>button{
             position: static;
