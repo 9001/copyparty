@@ -23,6 +23,9 @@ body{
     white-space: nowrap;
 }
 
+#cbDiv{
+    margin-top: .3em;
+}
 #chDiv{
     background: var(--bg-u2);
     border-radius: 3em;
@@ -440,9 +443,6 @@ strong,
         left: calc(50% - 300px);
         right: auto;
         max-width: none;
-    }
-    .autocomplete-list {
-
     }
 }
 @supports(display:flex){
