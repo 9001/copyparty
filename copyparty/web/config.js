@@ -922,6 +922,7 @@ var volflags = [
 
 // main code ________________________________________________________________________________________________
 
+var commentPadding = 30
 
 ebi('rpre').value = sread('rprefix') ?? 'python -m copyparty'
 ebi('rpre').oninput = function(){
@@ -1072,7 +1073,7 @@ function loadFlags(){
         container.appendChild(a)
     }
 }
-console.log(flagsConf);
+// console.log(flagsConf);
 loadFlags();
 
 // based on https://www.w3schools.com/howto/howto_js_autocomplete.asp
@@ -1113,7 +1114,7 @@ document.onkeyup = function(e){
 function autocompleteFlags(inp, arr) {
     inp.onclick = 
     inp.oninput = function(e) {
-        var a, b, i, val = this.value.trim().split(" ")[this.value.split(" ").length - 1];
+        var a, b, i, val = this.value.trim();
         closeAllLists();
         currentFocus = -1;
         if(!val) return;
@@ -1204,7 +1205,7 @@ function autocompleteFlags(inp, arr) {
 function autocompleteVolFlags(inp, arr, index) {
     inp.onclick = 
     inp.oninput = function(e) {
-        var a, b, i, val = this.value.trim().split(" ")[this.value.split(" ").length - 1];
+        var a, b, i, val = this.value.trim();
         closeAllLists();
         currentFocus = -1;
         if(!val) return;
@@ -1296,6 +1297,7 @@ function loadUsers(){
         handle.setAttribute('draggable', true)
         handle.ondragstart = function(e){
 		    e.dataTransfer.setData("text", ', ' + usrsConf[this.parentNode.getAttribute("ref")].name);
+            toast.inf(5, 'drag the user into a group');
         }
         a.appendChild(handle)
 
@@ -1513,7 +1515,7 @@ function loadVolumes(){
 
         var vf = mknod("input", "vf" + i)
         clmod(vf, "autocomplete", true)
-        vf.setAttribute("placeholder", "🔎 volflags");
+        vf.setAttribute("placeholder", "🔎 volflags (regex)");
         autocompleteVolFlags(vf, volflags, i)
         a.appendChild(vf)
 
@@ -1651,7 +1653,12 @@ function getConfigFile(){
         if(val.startsWith('#')) val = val.slice(1);
         // checkboxes set text value to 'on'
         var c = flagsConf[i].cmd.replaceAll(/^-*/g, '').replaceAll(/-+/g, '_')
-        conf += '\n    ' + c + ((val !== '' && val !== 'on') ? (': ' + val) : '');
+        var line = '\n    ' + c + ((val !== '' && val !== 'on') ? (': ' + val) : '')
+        if(comments) {
+            line = line.padEnd(commentPadding, ' ')
+            line += '  # ' + flags.filter(f => f.cmd == flagsConf[i].cmd)[0]?.help
+        }
+        conf += line
     }
 
     if(usrsConf && usrsConf.length > 0){
@@ -1681,25 +1688,48 @@ function getConfigFile(){
                 conf += '\n    accs:'
             for(var j = 0; j < volsConf[i].perms.length; j++){
                 var uname = volsConf[i].perms[j].user
-                if(uname)
-                    conf += "\n        " + volsConf[i].perms[j].perms + ': ' + 
+                if(uname){
+                    var line = '\n        ' + volsConf[i].perms[j].perms + ': ' + 
                         (uname == "everyone" ? "*" : uname)
+                    if(comments) {
+                        line = line.padEnd(commentPadding, ' ')
+                        line += '  # ' + permexplain(volsConf[i].perms[j].perms)
+                    }
+                    conf += line
+                }
             }
             if(volsConf[i].flags.length > 0)
                 conf += '\n  flags:'
             for(var j = 0; j < volsConf[i].flags.length; j++){
-                conf += "\n        " + volsConf[i].flags[j].cmd + (volsConf[i].flags[j].value ? ': ' + volsConf[i].flags[j].value : '')
+                var line = '\n        ' + volsConf[i].flags[j].cmd + (volsConf[i].flags[j].value ? ': ' + volsConf[i].flags[j].value : '')
+                if(comments) {
+                    line = line.padEnd(commentPadding, ' ')
+                    line += '  # ' + volflags.filter(f => f.cmd == volsConf[i].flags[j].cmd)[0]?.help
+                }
+                conf += line
             }
         }
     }
 
     return conf;
 }
+function permexplain(str){
+    var desc = ''
+    for(var i = 0; i < str.length; i++){
+        var perm = perms.filter(p => p.letter == str[i])[0]
+        if(str.length > 1)
+            desc += perm.desc.split(':')[0] + (i < str.length - 1 ? ', ' : '')
+        else
+            desc += perm.desc
+    }
+    return desc
+}
 
 function getConfig(){
     var conf = ebi('rpre').value + ' ';
 
     for(var i = 0; i < flagsConf.length; i++){
+        if(comments) conf += "\\\n  "
         var val = flagsConf[i].value;
         // i think none of the options want a leading # for colors
         if(val.startsWith('#')) val = val.slice(1);
@@ -1709,16 +1739,20 @@ function getConfig(){
 
     for(var i = 0; i < usrsConf.length; i++){
         if(usrsConf[i].pw != ""){
+            if(comments) conf += "\\\n  "
             conf += "-a=" + esc(usrsConf[i].name) + ':' + esc(usrsConf[i].pw) + " "
         }
     }
 
     for(var i = 0; i < groups.length; i++){
-        if(groups[i].name != "" && groups[i].users != "")
+        if(groups[i].name != "" && groups[i].users != ""){
+            if(comments) conf += "\\\n  "
             conf += "--grp=" + esc(groups[i].name) + ':' + groups[i].users.replaceAll(' ', ',').replaceAll(',,', ',') + " "
+        }
     }
 
     for(var i = 0; i < volsConf.length; i++){
+        if(comments) conf += "\\\n  "
         conf += "-v=" + esc(volsConf[i].src) + ":" + esc(volsConf[i].dst)
         var a = volsConf[i].perms.filter((u) => u.user === 'everyone')
         var b = volsConf[i].perms.filter((u) => u.user !== 'everyone')
@@ -1782,6 +1816,8 @@ function importConfig(txt){
         parseConfFile(txt)
     else
         parseCmdString(txt)
+
+    tt.init();
 }
 function parseConfFile(txt){
     flagsConf = []
@@ -1995,6 +2031,13 @@ function getVolFromStr(s){
     return {src: src, dst: dst, perms: perms, flags: flags}
 }
 
+var comments = ebi('chk_comments').checked = sread('cfgcomments') == 'true';
+ebi('chk_comments').onclick = function(){ 
+    comments = this.checked;
+    swrite('cfgcomments', this.checked);
+    preview();
+}
+
 var cfgmode = sread('cfgmode') || 0;
 function preview(){
     if(cfgmode == 1)
@@ -2002,13 +2045,16 @@ function preview(){
     else
         ebi('modeCmd').checked = !(ebi('modeCfg').checked = true);
 
-    ebi('div_rpre').style.opacity = ebi('modeCmd').checked ? 1 : .5;
+    clmod(document.documentElement, 'cmd', ebi('modeCmd').checked);
+    clmod(document.documentElement, 'cfg', ebi('modeCfg').checked);
 
     var html = ebi('modeCmd').checked ? getConfig() : getConfigFile();
     html = html
         .replaceAll('\n', '<br>')
         .replaceAll(/ /g, '&nbsp;');
     ebi('confEdit').innerHTML = html + '<br>&nbsp;';
+
+    tt.init();
 }
 preview();
 ebi('modeCmd').oninput = ebi('modeCfg').oninput = function(e){

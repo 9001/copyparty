@@ -15,9 +15,12 @@ body{
 }
 
 #confEdit{
-    display: flex;
+    display: block;
     flex: 1;
+    font-size: 1.1em;
     line-height: 1.5em;
+    font-family: monospace;
+    white-space: nowrap;
 }
 
 #chDiv{
@@ -63,6 +66,12 @@ button:not(.delBtn){
 }
 #e_actionrow{
     position: relative;
+    padding-right: 7em;
+}
+#e_actionrow>*{
+    display: inline-block;
+	vertical-align: middle;
+  	vertical-align: center;
 }
 #e_export{
     width: fit-content;
@@ -139,6 +148,12 @@ h2{
     border-radius: 5px;
     border: var(--a) solid 1px;
     margin-bottom: .3em;
+    margin-top: 2em;
+}
+h3 {
+  margin-bottom: .5em;
+  margin-top: 2em;
+  border-bottom: var(--bg-u5) 1px solid;
 }
 .infoBox{
     background: var(--bg-u2);
@@ -146,10 +161,20 @@ h2{
     padding: .5em 1em;
     margin: .3em 0;
     opacity: .8;
+    max-height: 10%;
+    overflow: auto;
 }
 .infoBox>p{
     margin: .3em 0 .3em 0;
     display: block;
+}
+
+.cfg #div_rpre{
+    opacity: .5;
+}
+.cmd #lbl_descs,
+.cfg #lbl_mult{
+    display: none;
 }
 
 #header{
@@ -195,6 +220,11 @@ a:hover{
     top: .2em;
     z-index: 50;
     width: 30vw;
+}
+.autocomplete:focus::before{
+    content: "X";
+    position: absolute;
+    right: 0;
 }
 .autocomplete-list{
     max-height: calc(100% - 5em);
@@ -276,6 +306,7 @@ h3>input{
     border-radius: 5px;
     display: grid;
     grid-template-columns: auto 1fr 1fr auto;
+    max-width: max-content;
 }
 .dhandle{
     cursor: move;
