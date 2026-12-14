@@ -18,7 +18,7 @@ the 'convert-to' api accepts files in multipart/form-data format
 
 just add this extractor to copyparty with an argument like this:
   --th-extract=docx,xlsx,pptx,odt,ods,pdf,fb2=~/dev/copyparty/bin/thumbs/collabora.py
-and set COLLABORA_INSTANCE_URL below to your collabora instace url
+and set COLLABORA_INSTANCE_URL below to your collabora instance url
 
 full list of supported file types:
 https://sdk.collaboraonline.com/docs/conversion_api.html#supported-input-formats
