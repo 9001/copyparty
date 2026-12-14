@@ -412,6 +412,10 @@ strong,
 #perms-content label{
     margin-right: 15px;
 }
+.hlink {
+  padding: .3em .6em;
+  color: var(--a);
+}
 
 
 /* mobile layout */

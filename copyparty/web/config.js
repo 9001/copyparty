@@ -1519,6 +1519,12 @@ function loadVolumes(){
         autocompleteVolFlags(vf, volflags, i)
         a.appendChild(vf)
 
+        var hl = mknod("a")
+        clmod(hl, "hlink", true)
+        hl.innerHTML = "?"
+        hl.href = "https://copyparty.eu/cli/#flags-help-page"
+        a.appendChild(hl)
+
         var b = mknod("button", "", "×");
         clmod(b, "delBtn", true);
         b.value = i
