@@ -1408,6 +1408,7 @@ ebi('addGrp').onclick = function(){
 }
 
 // volumes
+var tb_fpick;
 var volsConf = jread("volsConf", []);
 function loadVolumes(){
     var container = ebi('volumes');
@@ -1438,6 +1439,15 @@ function loadVolumes(){
         inp.oninput = srcInput;
         h3_1.appendChild(inp);
         a.appendChild(h3_1);
+
+        if(Android && Android.pickLocation){
+            var btn = mknod("button", "", "📂");
+            btn.onclick = function(){
+                tb_fpick = inp;
+                Android.pickLocation(inp.value || '.');
+            }
+            a.appendChild(btn)
+        }
 
         a.appendChild(document.createTextNode("➡️"));
 
@@ -1686,7 +1696,7 @@ function getConfigFile(){
 
     if(volsConf){
         for(var i = 0; i < volsConf.length; i++){
-            conf += '\n\n[' + volsConf[i].dst + ']\n    ' + volsConf[i].src
+            conf += '\n\n[' + (volsConf[i].dst || '/') + ']\n    ' + volsConf[i].src
             var a = volsConf[i].perms.filter((u) => u.user === 'everyone')
             var b = volsConf[i].perms.filter((u) => u.user !== 'everyone')
             volsConf[i].perms = [...a, ...b]
@@ -1759,7 +1769,7 @@ function getConfig(){
 
     for(var i = 0; i < volsConf.length; i++){
         if(comments) conf += "\\\n  "
-        conf += "-v=" + esc(volsConf[i].src) + ":" + esc(volsConf[i].dst)
+        conf += "-v=" + esc(volsConf[i].src) + ":" + esc(volsConf[i].dst || '/')
         var a = volsConf[i].perms.filter((u) => u.user === 'everyone')
         var b = volsConf[i].perms.filter((u) => u.user !== 'everyone')
         volsConf[i].perms = [...a, ...b]
@@ -2086,7 +2096,7 @@ ebi('saveBtn').onclick = function(){
 function download(filename, text) {
     if(Android && Android.receiveConfig){
         // hosting app config save
-        Android.receiveConfig(getConfigFile());
+        Android.receiveConfig(getConfigFile(), ebi('port').value?.split(" ")[0] || "3923");
         return;
     }
         
@@ -2101,6 +2111,13 @@ function download(filename, text) {
     element.click();
 
     document.body.removeChild(element);
+}
+
+var onFolderPicked = function(path){
+    tb_fpick.setAttribute("value", path);
+    volsConf[tb_fpick.parentNode.parentNode.getAttribute("ref")].src = tb_fpick.value;
+    jwrite("volsConf", volsConf);
+    preview();
 }
 
 tt.init();
