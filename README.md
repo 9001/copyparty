@@ -176,7 +176,7 @@ just run **[copyparty-sfx.py](https://github.com/9001/copyparty/releases/latest/
 | [**docker 🐋**](./scripts/docker/) | dependencies built-in
 | [**copyparty.exe**](#copypartyexe) | (if you cannot install python)
 | [**arch**](#arch-package) / [homebrew](#homebrew-formulae) / [NixOS](#nixos-module) / [nix](#nix-package) | btw
-| **[android](#install-on-android)**| install copyparty in termux
+| **[android](#install-on-android)**| install copyparty in termux or use the app
 | [**iOS** iPhone / iPad](#install-on-iOS) | install in a-Shell on iOS
 | [**synology** nas / dsm](./docs/synology-dsm.md)
 | [**uv**](https://docs.astral.sh/uv/) | `uv tool run copyparty`
@@ -3483,6 +3483,18 @@ it is a python [zipapp](https://docs.python.org/3/library/zipapp.html) meaning i
 
 # install on android
 
+## hosting app
+for maximum ease of use, install the hosting app! it integrates the config GUI to easily manage your setup.
+
+[screenshot]
+
+[eventual f-droid link goes here]
+
+[direct download link]
+
+if you want finer control over your setup, use termux (keep reading)
+
+## host with termux
 install [Termux](https://termux.com/) + its companion app `Termux:API` (see [ocv.me/termux](https://ocv.me/termux/)) and then copy-paste this into Termux (long-tap) all at once:
 ```sh
 yes | pkg upgrade && termux-setup-storage && yes | pkg install python termux-api && python -m ensurepip && python -m pip install --user -U copyparty && { grep -qE 'PATH=.*\.local/bin' ~/.bashrc 2>/dev/null || { echo 'PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && . ~/.bashrc; }; }
