@@ -2142,6 +2142,10 @@ class HttpCli(object):
         ret = '<?xml version="1.0" encoding="{}"?>\n<D:multistatus xmlns:D="DAV:">'
         ret = ret.format(uenc)
         for x in fgen:
+            from stat import ST_INO
+            if x["st"][ST_INO] < 0:
+                continue
+
             rp = vjoin(vtop, x["vp"])
             st: os.stat_result = x["st"]
             mtime = max(0, st.st_mtime)
