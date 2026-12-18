@@ -1696,7 +1696,7 @@ function getConfigFile(){
 
     if(volsConf){
         for(var i = 0; i < volsConf.length; i++){
-            conf += '\n\n[' + (volsConf[i].dst || '/') + ']\n    ' + volsConf[i].src
+            conf += '\n\n[' + ((volsConf[i].dst?.startsWith('/') ? '' : '/') + volsConf[i].dst) + ']\n    ' + volsConf[i].src
             var a = volsConf[i].perms.filter((u) => u.user === 'everyone')
             var b = volsConf[i].perms.filter((u) => u.user !== 'everyone')
             volsConf[i].perms = [...a, ...b]
@@ -1769,7 +1769,7 @@ function getConfig(){
 
     for(var i = 0; i < volsConf.length; i++){
         if(comments) conf += "\\\n  "
-        conf += "-v=" + esc(volsConf[i].src) + ":" + esc(volsConf[i].dst || '/')
+        conf += "-v=" + esc(volsConf[i].src) + ":" + esc((volsConf[i].dst?.startsWith('/') ? '' : '/') + volsConf[i].dst)
         var a = volsConf[i].perms.filter((u) => u.user === 'everyone')
         var b = volsConf[i].perms.filter((u) => u.user !== 'everyone')
         volsConf[i].perms = [...a, ...b]
