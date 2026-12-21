@@ -1440,7 +1440,7 @@ function loadVolumes(){
         h3_1.appendChild(inp);
         a.appendChild(h3_1);
 
-        if(Android && Android.pickLocation){
+        if(typeof Android !== 'undefined' && Android.pickLocation){
             var btn = mknod("button", "", "📂");
             btn.onclick = function(){
                 tb_fpick = inp;
@@ -2094,7 +2094,7 @@ ebi('saveBtn').onclick = function(){
         download('copyparty.conf', getConfigFile());
 }
 function download(filename, text) {
-    if(Android && Android.receiveConfig){
+    if(typeof Android !== 'undefined' && Android.receiveConfig){
         // hosting app config save
         Android.receiveConfig(getConfigFile(), ebi('port').value?.split(" ")[0] || "3923");
         return;
@@ -2118,6 +2118,9 @@ var onFolderPicked = function(path){
     volsConf[tb_fpick.parentNode.parentNode.getAttribute("ref")].src = tb_fpick.value;
     jwrite("volsConf", volsConf);
     preview();
+}
+if(typeof Android !== 'undefined' && Android.pickLocation && Android.onFolderPicked){
+    clmod(document.documentElement, 'app', true);
 }
 
 tt.init();
