@@ -1260,7 +1260,7 @@ class Ctl(object):
                             zls = [x for x in zls if not ptn.match(x)]
                             lnodes = [x.split(b"/")[-1] for x in zls]
                         bnames = [x for x in ls if x not in lnodes and x != b".hist"]
-                        vpath = self.ar.url.split("://")[-1].split("/", 1)[-1]
+                        vpath = unquote(self.ar.vtop.lstrip("/").encode("utf-8", WTF8)).decode("utf-8", WTF8)
                         names = [x.decode("utf-8", WTF8) for x in bnames]
                         locs = [vpath + srd + x for x in names]
                         while locs:
