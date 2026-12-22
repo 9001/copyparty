@@ -1,4 +1,4 @@
-/* ToDo: 
+/* ToDo:
 get searchable commands on demand by searching via xhr, like file search,
 OR hand over this list generated from within httpcli.py or something
 (remove the hard-coded arg lists in this file afterwards)
@@ -37,7 +37,7 @@ replace
 with nothing
 
 replace (careful there are spaces after the \n that you need to copy too)
-\n                   
+\n
 with nothing
 
 replace (optional)
@@ -984,7 +984,7 @@ var uiOptInput = function(){
         e1 = QS('input[data-flag="' + cmd + '"]')
     }
     var val = e1.value
-    
+
     // collect all parts of cmd
     var n = cmd + '+'
     var o = QS('input[data-flag="' + n + '"]');
@@ -1112,7 +1112,7 @@ document.onkeyup = function(e){
     }
 }
 function autocompleteFlags(inp, arr) {
-    inp.onclick = 
+    inp.onclick =
     inp.oninput = function(e) {
         var a, b, i, val = this.value.trim();
         closeAllLists();
@@ -1121,7 +1121,7 @@ function autocompleteFlags(inp, arr) {
         a = mknod("DIV", this.id + "-list");
         clmod(a, "autocomplete-list", true)
         this.parentNode.appendChild(a);
-        
+
         function iClick(e){
             var val = this.getElementsByTagName("input")[0].value;
             inp.value = "";
@@ -1178,7 +1178,7 @@ function autocompleteFlags(inp, arr) {
                 console.log(err); // usually invalid regex
             }
         }
-        
+
     };
     inp.addEventListener("keydown", function(e) {
         var x = ebi(this.id + "-list");
@@ -1203,7 +1203,7 @@ function autocompleteFlags(inp, arr) {
     });
 }
 function autocompleteVolFlags(inp, arr, index) {
-    inp.onclick = 
+    inp.onclick =
     inp.oninput = function(e) {
         var a, b, i, val = this.value.trim();
         closeAllLists();
@@ -1212,7 +1212,7 @@ function autocompleteVolFlags(inp, arr, index) {
         a = mknod("DIV", this.id + "-list");
         clmod(a, "autocomplete-list", true)
         this.parentNode.appendChild(a);
-        
+
         function iClick(e){
             var val = this.getElementsByTagName("input")[0].value;
             inp.value = "";
@@ -1254,7 +1254,7 @@ function autocompleteVolFlags(inp, arr, index) {
                 a.appendChild(b);
             }
         }
-        
+
     };
     inp.addEventListener("keydown", function(e) {
         var x = ebi(this.id + "-list");
@@ -1291,7 +1291,7 @@ function loadUsers(){
     for (var i = 0; i < usrsConf.length; i++) {
         var a = mknod("form");
         a.setAttribute("ref", i);
-        
+
         var handle = mknod('p', '', '::::')
         clmod(handle, 'dhandle', true)
         handle.setAttribute('draggable', true)
@@ -1347,7 +1347,7 @@ ebi('addUser').onclick = function(){
 
     console.log(usrsConf);
     loadUsers();
-    
+
     var ins = QSA('#users .name')
     ins[ins.length - 1].focus();
 }
@@ -1402,7 +1402,7 @@ ebi('addGrp').onclick = function(){
     groups.push({name: "", users: ""});
 
     loadGroups();
-    
+
     var ins = QSA('#groups .name')
     ins[ins.length - 1].focus();
 }
@@ -1443,8 +1443,8 @@ function loadVolumes(){
         if(typeof Android !== 'undefined' && Android.pickLocation){
             var btn = mknod("button", "", "📂");
             btn.onclick = function(){
-                tb_fpick = inp;
-                Android.pickLocation(inp.value || '.');
+                tb_fpick = QS("#rp" + this.parentNode.getAttribute("ref"));
+                Android.pickLocation(tb_fpick.value || '.');
             }
             a.appendChild(btn)
         }
@@ -1579,7 +1579,7 @@ function loadPerms(vol){
         var uperms = aperms.filter((o) => o.user == usr.name)[0]
         var a = mknod("div")
         a.setAttribute("ref", i);
-        
+
         var h = mknod("p", "", usr.name)
         a.appendChild(h)
 
@@ -1644,7 +1644,7 @@ ebi('addVol').onclick = function(){
 
     console.log(volsConf);
     loadVolumes();
-    
+
     var ins = QSA('#volumes .src')
     ins[ins.length - 1].focus();
 }
@@ -1705,7 +1705,7 @@ function getConfigFile(){
             for(var j = 0; j < volsConf[i].perms.length; j++){
                 var uname = volsConf[i].perms[j].user
                 if(uname){
-                    var line = '\n        ' + volsConf[i].perms[j].perms + ': ' + 
+                    var line = '\n        ' + volsConf[i].perms[j].perms + ': ' +
                         (uname == "everyone" ? "*" : uname)
                     if(comments) {
                         line = line.padEnd(commentPadding, ' ')
@@ -1776,7 +1776,7 @@ function getConfig(){
         for(var j = 0; j < volsConf[i].perms.length; j++){
             var uname = volsConf[i].perms[j].user
             if(uname)
-                conf += ":" + volsConf[i].perms[j].perms + 
+                conf += ":" + volsConf[i].perms[j].perms +
                     (uname != "everyone" ? "," + uname : "")
         }
         for(var j = 0; j < volsConf[i].flags.length; j++){
@@ -1982,7 +1982,7 @@ function parseCmdString(txt){
                 var name = val.split(':')[0]
                 var u = val.slice(name.length + 1)
                 groups.push({name: name, users: u})
-                
+
                 var n = u.split(',')
                 for(var j = 0; j < n.length; j++){
                     if(n[j] && !usrsConf.filter((u) => u.name === n[j])[0])
@@ -2048,7 +2048,7 @@ function getVolFromStr(s){
 }
 
 var comments = ebi('chk_comments').checked = sread('cfgcomments') == 'true';
-ebi('chk_comments').onclick = function(){ 
+ebi('chk_comments').onclick = function(){
     comments = this.checked;
     swrite('cfgcomments', this.checked);
     preview();
@@ -2099,7 +2099,7 @@ function download(filename, text) {
         Android.receiveConfig(getConfigFile(), ebi('port').value?.split(" ")[0] || "3923");
         return;
     }
-        
+
     // https://stackoverflow.com/questions/3665115/how-can-i-create-a-file-in-memory-for-user-to-download-but-not-through-server
     var element = document.createElement('a');
     element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
@@ -2118,9 +2118,6 @@ var onFolderPicked = function(path){
     volsConf[tb_fpick.parentNode.parentNode.getAttribute("ref")].src = tb_fpick.value;
     jwrite("volsConf", volsConf);
     preview();
-}
-if(typeof Android !== 'undefined' && Android.pickLocation && Android.onFolderPicked){
-    clmod(document.documentElement, 'app', true);
 }
 
 tt.init();
