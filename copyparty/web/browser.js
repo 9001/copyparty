@@ -10361,6 +10361,8 @@ function fclick(e, dbl) {
 	var qhref = this.getAttribute('href'),
 		href = qhref.split('?')[0],
 		fid = this.getAttribute('id'),
+		fname = href.split('/').pop(),
+		ext = fname.split('.').pop(),
 		aplay = ebi('a' + fid),
 		atext = ebi('t' + fid),
 		is_txt = atext && !/\.ts$/.test(href) && showfile.getlang(href),
